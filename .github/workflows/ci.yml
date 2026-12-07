@@ -1,0 +1,40 @@
+name: Detection CI
+
+on:
+  pull_request:
+    paths: ["rules/**", "scripts/**", "requirements.txt", ".github/workflows/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Lint YAML
+        run: yamllint rules/
+
+      - name: Validate Sigma syntax
+        # ATT&CK tags are checked offline in the next step, against the tactics Sentinel accepts.
+        run: sigma check --fail-on-issues -x attacktag -x d3_fendtag rules/
+
+      - name: Validate rule metadata
+        run: python scripts/validate_metadata.py
+
+      - name: Convert to KQL and build Sentinel payloads
+        env:
+          SIGMA_PIPELINE: ${{ vars.SIGMA_PIPELINE }}
+        run: python scripts/deploy.py --dry-run
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sentinel-rules
+          path: build/

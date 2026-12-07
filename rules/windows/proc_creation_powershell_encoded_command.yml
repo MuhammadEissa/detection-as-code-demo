@@ -1,0 +1,31 @@
+title: PowerShell Launched With Encoded Command
+id: 3f6a1c52-8d0e-4b7a-9c41-5e2d7a9b1f03
+status: experimental
+description: Detects PowerShell started with an encoded command argument, a common way to hide script content from command-line logging.
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+  - https://attack.mitre.org/techniques/T1027/
+author: Muhammad Eissa
+date: 2026-12-07
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - attack.defense-evasion
+  - attack.t1027
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  selection_cli:
+    CommandLine|contains:
+      - ' -enc '
+      - ' -EncodedCommand '
+      - ' -ec '
+  condition: selection_img and selection_cli
+falsepositives:
+  - Administrative scripts and management agents that pass encoded commands
+level: medium
