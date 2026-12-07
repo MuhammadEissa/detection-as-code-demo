@@ -3,7 +3,7 @@ name: Detection CD
 on:
   push:
     branches: [main]
-    paths: ["rules/**", "scripts/**", "requirements.txt", ".github/workflows/cd.yml"]
+    paths: ["rules/**", "tests/**", "scripts/**", "requirements.txt", ".github/workflows/cd.yml"]
   workflow_dispatch:
 
 permissions:
@@ -20,6 +20,7 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: python scripts/validate_metadata.py
+      - run: python scripts/test_rules.py
       - name: Convert to KQL and build Sentinel payloads
         env:
           SIGMA_PIPELINE: ${{ vars.SIGMA_PIPELINE }}
