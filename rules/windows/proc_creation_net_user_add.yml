@@ -1,0 +1,27 @@
+title: Local User Account Created Via Net Command
+id: 5bb4fe53-ee9a-4234-80e4-3c980147df98
+status: experimental
+description: Detects net.exe or net1.exe creating a local user account, a simple way for an attacker to keep access to a host.
+references:
+  - https://attack.mitre.org/techniques/T1136/001/
+author: Muhammad Eissa
+date: 2026-12-07
+tags:
+  - attack.persistence
+  - attack.t1136.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith:
+      - '\net.exe'
+      - '\net1.exe'
+  selection_cli:
+    CommandLine|contains|all:
+      - ' user '
+      - '/add'
+  condition: all of selection_*
+falsepositives:
+  - Help desk or provisioning scripts creating local accounts
+level: medium

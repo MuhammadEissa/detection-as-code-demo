@@ -1,0 +1,25 @@
+title: Active Directory Database Copied Via Ntdsutil
+id: 4340a85d-f859-40bf-ac47-10a1c0284534
+status: experimental
+description: Detects ntdsutil.exe creating an install-from-media copy of ntds.dit, which exposes every domain account hash.
+references:
+  - https://attack.mitre.org/techniques/T1003/003/
+author: Muhammad Eissa
+date: 2026-12-07
+tags:
+  - attack.credential-access
+  - attack.t1003.003
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith: '\ntdsutil.exe'
+  selection_cli:
+    CommandLine|contains:
+      - 'ifm'
+      - 'create full'
+  condition: all of selection_*
+falsepositives:
+  - Domain administrators preparing media to promote a new domain controller
+level: high
