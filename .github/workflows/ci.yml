@@ -2,7 +2,7 @@ name: Detection CI
 
 on:
   pull_request:
-    paths: ["rules/**", "scripts/**", "requirements.txt", ".github/workflows/**"]
+    paths: ["rules/**", "tests/**", "scripts/**", "requirements.txt", ".github/workflows/**"]
   workflow_dispatch:
 
 permissions:
@@ -28,6 +28,9 @@ jobs:
 
       - name: Validate rule metadata
         run: python scripts/validate_metadata.py
+
+      - name: Test rules against sample logs
+        run: python scripts/test_rules.py
 
       - name: Convert to KQL and build Sentinel payloads
         env:
