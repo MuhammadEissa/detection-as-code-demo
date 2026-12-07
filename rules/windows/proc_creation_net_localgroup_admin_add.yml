@@ -1,0 +1,29 @@
+title: Account Added To Local Administrators Group
+id: 27010c66-89cb-4cad-a7b5-6cb341f21243
+status: experimental
+description: Detects net.exe or net1.exe adding an account to the local Administrators group, which grants full control of the host.
+references:
+  - https://attack.mitre.org/techniques/T1098/
+author: Muhammad Eissa
+date: 2026-12-07
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1098
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith:
+      - '\net.exe'
+      - '\net1.exe'
+  selection_cli:
+    CommandLine|contains|all:
+      - 'localgroup'
+      - 'administrators'
+      - '/add'
+  condition: all of selection_*
+falsepositives:
+  - Approved administrative changes to local group membership
+level: high

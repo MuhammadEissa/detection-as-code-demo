@@ -1,0 +1,28 @@
+title: Registry Credential Hive Saved Via Reg
+id: d17cba1e-9e18-444e-b4ee-165efc2c0cb6
+status: experimental
+description: Detects reg.exe saving the SAM, SYSTEM or SECURITY hive to a file, which allows offline extraction of local account hashes.
+references:
+  - https://attack.mitre.org/techniques/T1003/002/
+author: Muhammad Eissa
+date: 2026-12-07
+tags:
+  - attack.credential-access
+  - attack.t1003.002
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith: '\reg.exe'
+  selection_action:
+    CommandLine|contains: ' save '
+  selection_hive:
+    CommandLine|contains:
+      - 'hklm\sam'
+      - 'hklm\system'
+      - 'hklm\security'
+  condition: all of selection_*
+falsepositives:
+  - System backup scripts that export registry hives
+level: high

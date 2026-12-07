@@ -1,0 +1,25 @@
+title: LSASS Memory Dumped Via Procdump
+id: bd84dfa5-d313-44d4-9de2-663c3a61157f
+status: experimental
+description: Detects procdump targeting the lsass process, used to extract credentials from memory.
+references:
+  - https://attack.mitre.org/techniques/T1003/001/
+author: Muhammad Eissa
+date: 2026-12-07
+tags:
+  - attack.credential-access
+  - attack.t1003.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith:
+      - '\procdump.exe'
+      - '\procdump64.exe'
+  selection_cli:
+    CommandLine|contains: 'lsass'
+  condition: all of selection_*
+falsepositives:
+  - Support engineers collecting an LSASS dump under an approved case
+level: high
