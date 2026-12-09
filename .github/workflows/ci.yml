@@ -2,7 +2,7 @@ name: Detection CI
 
 on:
   pull_request:
-    paths: ["rules/**", "tests/**", "scripts/**", "requirements.txt", ".github/workflows/**"]
+    paths: ["rules/**", "tests/**", "schemas/**", "scripts/**", "requirements.txt", ".yamllint", ".github/workflows/**"]
   workflow_dispatch:
 
 permissions:
@@ -20,14 +20,17 @@ jobs:
       - run: pip install -r requirements.txt
 
       - name: Lint YAML
-        run: yamllint rules/
+        run: yamllint rules/ schemas/
 
       - name: Validate Sigma syntax
         # ATT&CK tags are checked offline in the next step, against the tactics Sentinel accepts.
         run: sigma check --fail-on-issues -x attacktag -x d3_fendtag rules/
 
-      - name: Validate rule metadata
+      - name: Validate rule metadata, naming and schedule settings
         run: python scripts/validate_metadata.py
+
+      - name: Validate fields against the log source schema
+        run: python scripts/validate_fields.py
 
       - name: Test rules against sample logs
         run: python scripts/test_rules.py
@@ -36,6 +39,9 @@ jobs:
         env:
           SIGMA_PIPELINE: ${{ vars.SIGMA_PIPELINE }}
         run: python scripts/deploy.py --dry-run
+
+      - name: Check schedule load and build the ATT&CK coverage report
+        run: python scripts/report.py
 
       - uses: actions/upload-artifact@v7
         with:

@@ -22,3 +22,7 @@ detection:
 falsepositives:
   - Backup software or administrators removing old shadow copies
 level: high
+# Recovery inhibition usually comes minutes before ransomware encryption, so run more often than the 1 hour default.
+sentinel:
+  query_frequency: PT15M
+  query_period: PT15M

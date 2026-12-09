@@ -3,7 +3,7 @@ name: Detection CD
 on:
   push:
     branches: [main]
-    paths: ["rules/**", "tests/**", "scripts/**", "requirements.txt", ".github/workflows/cd.yml"]
+    paths: ["rules/**", "tests/**", "schemas/**", "scripts/**", "requirements.txt", ".github/workflows/cd.yml"]
   workflow_dispatch:
 
 permissions:
@@ -20,11 +20,14 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: python scripts/validate_metadata.py
+      - run: python scripts/validate_fields.py
       - run: python scripts/test_rules.py
       - name: Convert to KQL and build Sentinel payloads
         env:
           SIGMA_PIPELINE: ${{ vars.SIGMA_PIPELINE }}
         run: python scripts/deploy.py --dry-run
+      - name: Check schedule load and build the ATT&CK coverage report
+        run: python scripts/report.py
       - uses: actions/upload-artifact@v7
         with:
           name: sentinel-rules
@@ -51,6 +54,14 @@ jobs:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Validate queries and estimate alert volume in the workspace
+        # Skipped inside the script until the secret SENTINEL_WORKSPACE_ID is set (see README).
+        env:
+          SENTINEL_WORKSPACE_ID: ${{ secrets.SENTINEL_WORKSPACE_ID }}
+          VOLUME_LOOKBACK_DAYS: ${{ vars.VOLUME_LOOKBACK_DAYS }}
+          VOLUME_MAX_PER_DAY: ${{ vars.VOLUME_MAX_PER_DAY }}
+          SIGMA_PIPELINE: ${{ vars.SIGMA_PIPELINE }}
+        run: python scripts/simulate_volume.py
       - name: Deploy to Microsoft Sentinel
         env:
           AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
@@ -58,3 +69,18 @@ jobs:
           SENTINEL_WORKSPACE: ${{ secrets.SENTINEL_WORKSPACE }}
           SIGMA_PIPELINE: ${{ vars.SIGMA_PIPELINE }}
         run: python scripts/deploy.py
+
+  notify:
+    # Posts to Slack when the build or deploy fails. Does nothing until the secret SLACK_WEBHOOK_URL is set.
+    if: ${{ failure() }}
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    env:
+      SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+    steps:
+      - name: Send failure notification
+        if: ${{ env.SLACK_WEBHOOK_URL != '' }}
+        run: |
+          curl -sS --fail -X POST -H 'Content-type: application/json' \
+            --data "{\"text\": \"Detection CD failed in ${GITHUB_REPOSITORY}: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}\"}" \
+            "$SLACK_WEBHOOK_URL"

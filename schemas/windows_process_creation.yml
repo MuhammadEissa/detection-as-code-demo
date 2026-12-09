@@ -1,0 +1,29 @@
+# Fields a Windows process-creation event can carry (Sysmon Event ID 1 names,
+# which are also the Sigma field names for this log source).
+# validate_fields.py rejects any rule or test log that uses a field not listed here.
+product: windows
+category: process_creation
+fields:
+  - UtcTime
+  - Computer
+  - User
+  - Image
+  - OriginalFileName
+  - CommandLine
+  - CurrentDirectory
+  - IntegrityLevel
+  - Hashes
+  - ProcessId
+  - ProcessGuid
+  - LogonId
+  - LogonGuid
+  - TerminalSessionId
+  - Description
+  - Product
+  - Company
+  - FileVersion
+  - ParentImage
+  - ParentCommandLine
+  - ParentProcessId
+  - ParentProcessGuid
+  - ParentUser
