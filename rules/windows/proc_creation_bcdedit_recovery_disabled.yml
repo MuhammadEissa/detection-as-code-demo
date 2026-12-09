@@ -4,7 +4,7 @@ status: experimental
 description: Detects bcdedit.exe disabling Windows recovery or ignoring boot failures, a step ransomware takes to block system repair.
 references:
   - https://attack.mitre.org/techniques/T1490/
-author: Muhammad Eissa
+author: Muhammad Eissa (test)
 date: 2026-12-07
 tags:
   - attack.impact
