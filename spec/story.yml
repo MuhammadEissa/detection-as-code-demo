@@ -1,0 +1,12 @@
+# Specification for files under stories/. bin/validate.py enforces this file.
+# The file name must be the story name in lowercase with spaces as underscores.
+required:
+  - name
+  - id
+  - version
+  - date
+  - author
+  - description
+  - narrative
+lists:
+  - references

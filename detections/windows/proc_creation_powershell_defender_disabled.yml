@@ -1,0 +1,36 @@
+title: Defender Protection Disabled Via PowerShell
+id: 01f29a46-16c4-4f0e-bb10-7699b98db41b
+status: experimental
+description: Detects PowerShell using Set-MpPreference to turn off Microsoft Defender protections or add exclusions.
+references:
+  - https://attack.mitre.org/techniques/T1562/001/
+author: Muhammad Eissa
+date: 2026-12-07
+tags:
+  - attack.defense-evasion
+  - attack.t1562.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  selection_cmdlet:
+    CommandLine|contains:
+      - 'Set-MpPreference'
+      - 'Add-MpPreference'
+  selection_setting:
+    CommandLine|contains:
+      - 'DisableRealtimeMonitoring'
+      - 'DisableBehaviorMonitoring'
+      - 'DisableIOAVProtection'
+      - 'ExclusionPath'
+      - 'ExclusionProcess'
+  condition: all of selection_*
+falsepositives:
+  - Approved exclusions added by endpoint management tooling
+level: high
+analytic_story:
+  - Defense Impairment

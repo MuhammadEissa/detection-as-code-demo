@@ -1,0 +1,35 @@
+title: PowerShell Download Cradle Executed
+id: 263d6e4e-53c3-4d0c-af3f-13b55bced693
+status: experimental
+description: Detects PowerShell command lines that download content from the network, a common first stage for delivering payloads.
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+  - https://attack.mitre.org/techniques/T1105/
+author: Muhammad Eissa
+date: 2026-12-07
+tags:
+  - attack.execution
+  - attack.command-and-control
+  - attack.t1059.001
+  - attack.t1105
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  selection_cli:
+    CommandLine|contains:
+      - 'DownloadString'
+      - 'DownloadFile'
+      - 'Invoke-WebRequest'
+      - 'Net.WebClient'
+      - 'Start-BitsTransfer'
+  condition: all of selection_*
+falsepositives:
+  - Administrative and deployment scripts that download files
+level: medium
+analytic_story:
+  - Ingress Tool Transfer

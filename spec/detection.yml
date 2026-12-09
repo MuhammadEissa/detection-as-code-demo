@@ -1,0 +1,29 @@
+# Specification for files under detections/. Detections are Sigma rules plus one
+# extra field, analytic_story. bin/validate.py enforces this file.
+required:
+  - title
+  - id
+  - status
+  - description
+  - author
+  - date
+  - tags
+  - logsource
+  - detection
+  - falsepositives
+  - level
+  - analytic_story
+lists:
+  - tags
+  - falsepositives
+  - references
+  - analytic_story
+status:
+  - experimental
+  - test
+  - stable
+  - deprecated
+  - unsupported
+# File name prefix each log source category must use.
+file_prefix:
+  process_creation: proc_creation_

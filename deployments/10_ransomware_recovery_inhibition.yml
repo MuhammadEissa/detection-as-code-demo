@@ -1,0 +1,11 @@
+name: Ransomware Recovery Inhibition
+id: 14827387-868e-4681-a4ce-dd75e9049dae
+date: '2026-12-09'
+author: Muhammad Eissa
+description: >-
+  Recovery inhibition usually comes minutes before ransomware encryption, so these detections run every 15 minutes instead of hourly.
+scheduling:
+  query_frequency: PT15M
+  query_period: PT15M
+tags:
+  analytic_story: Ransomware Recovery Inhibition

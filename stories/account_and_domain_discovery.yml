@@ -1,0 +1,11 @@
+name: Account And Domain Discovery
+id: 9a2e2c19-9b94-4e54-aca0-04041b4eacab
+version: 1
+date: '2026-12-09'
+author: Muhammad Eissa
+description: >-
+  Detects early reconnaissance commands that identify the current user and map domain trusts.
+narrative: >-
+  Discovery commands are among the first things an attacker runs on a new host. On their own they are low severity and common, but they add context when they appear alongside other detections on the same host.
+references:
+  - https://attack.mitre.org/tactics/TA0007/

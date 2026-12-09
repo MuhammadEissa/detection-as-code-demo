@@ -1,0 +1,12 @@
+name: Default
+id: ca9b86ea-4c22-4de1-b504-2287b7c9e1dd
+date: '2026-12-09'
+author: Muhammad Eissa
+description: >-
+  Applies to every detection. Runs hourly over the last hour and alerts on any result.
+scheduling:
+  query_frequency: PT1H
+  query_period: PT1H
+rule:
+  enabled: true
+  trigger_threshold: 0

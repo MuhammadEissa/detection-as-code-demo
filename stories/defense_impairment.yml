@@ -1,0 +1,12 @@
+name: Defense Impairment
+id: 376c4359-1d1f-4cc5-bc85-6acc92a0a3a1
+version: 1
+date: '2026-12-09'
+author: Muhammad Eissa
+description: >-
+  Detects attempts to switch off host defences or remove evidence: disabling the firewall or Defender and clearing event logs.
+narrative: >-
+  Attackers weaken host controls before running noisier tooling and clear logs to hinder investigation. Each of these actions should be rare outside planned maintenance.
+references:
+  - https://attack.mitre.org/techniques/T1562/
+  - https://attack.mitre.org/techniques/T1070/001/

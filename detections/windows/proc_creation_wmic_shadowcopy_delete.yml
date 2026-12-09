@@ -1,0 +1,27 @@
+title: Volume Shadow Copies Deleted Via Wmic
+id: 7c2f1d58-a968-44d2-8656-6ffe0d967a57
+status: experimental
+description: Detects wmic.exe deleting volume shadow copies, an alternative to vssadmin used by ransomware before encryption.
+references:
+  - https://attack.mitre.org/techniques/T1490/
+author: Muhammad Eissa
+date: 2026-12-07
+tags:
+  - attack.impact
+  - attack.t1490
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith: '\wmic.exe'
+  selection_cli:
+    CommandLine|contains|all:
+      - 'shadowcopy'
+      - 'delete'
+  condition: all of selection_*
+falsepositives:
+  - Backup software or administrators removing old shadow copies
+level: high
+analytic_story:
+  - Ransomware Recovery Inhibition

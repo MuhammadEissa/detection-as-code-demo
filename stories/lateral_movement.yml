@@ -1,0 +1,11 @@
+name: Lateral Movement
+id: cbfa063e-aa28-4c86-92fe-28c13cd73b8d
+version: 1
+date: '2026-12-09'
+author: Muhammad Eissa
+description: >-
+  Detects remote execution and administrative share access used to move between Windows hosts.
+narrative: >-
+  With valid credentials, attackers move to other systems using PsExec, remote WMI process creation and administrative shares. These are also legitimate administration methods, so the source host and account are the key triage context.
+references:
+  - https://attack.mitre.org/tactics/TA0008/

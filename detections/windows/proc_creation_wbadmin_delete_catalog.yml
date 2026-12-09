@@ -1,0 +1,27 @@
+title: Backup Catalog Deleted Via Wbadmin
+id: 4e5aabc4-6e11-4e64-a24d-f64a2a1908e6
+status: experimental
+description: Detects wbadmin.exe deleting the backup catalog or backups, which prevents restoring the system from Windows Backup.
+references:
+  - https://attack.mitre.org/techniques/T1490/
+author: Muhammad Eissa
+date: 2026-12-07
+tags:
+  - attack.impact
+  - attack.t1490
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith: '\wbadmin.exe'
+  selection_cli:
+    CommandLine|contains|all:
+      - 'delete'
+      - 'catalog'
+  condition: all of selection_*
+falsepositives:
+  - Backup administrators rebuilding a corrupted catalog
+level: high
+analytic_story:
+  - Ransomware Recovery Inhibition

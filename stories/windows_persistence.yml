@@ -1,0 +1,11 @@
+name: Windows Persistence
+id: 59db01d3-a8bc-469d-b4a2-a337b289580c
+version: 1
+date: '2026-12-09'
+author: Muhammad Eissa
+description: >-
+  Detects command-line creation of the common Windows persistence mechanisms: run keys, scheduled tasks, services and local accounts.
+narrative: >-
+  Attackers establish persistence so that access survives a reboot or a password change. The same commands are used by administrators and software installers, so these detections need tuning to the environment and are best triaged together with other activity on the host.
+references:
+  - https://attack.mitre.org/tactics/TA0003/

@@ -1,0 +1,12 @@
+name: Script And Proxy Execution
+id: a45be080-ba50-4f56-b605-c94054d6796f
+version: 1
+date: '2026-12-09'
+author: Muhammad Eissa
+description: >-
+  Detects code execution through script hosts and signed Windows binaries that run attacker-supplied content.
+narrative: >-
+  Phishing documents and droppers commonly hand execution to mshta, regsvr32, rundll32, a script host or an encoded PowerShell command, because these binaries are trusted and present on every host. This story covers the first execution step after initial access.
+references:
+  - https://attack.mitre.org/techniques/T1218/
+  - https://attack.mitre.org/techniques/T1059/001/
