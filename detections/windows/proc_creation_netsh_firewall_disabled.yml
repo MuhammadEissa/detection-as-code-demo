@@ -1,0 +1,33 @@
+title: Windows Firewall Disabled Via Netsh
+id: 3db0d5a6-fe54-4321-9c50-8f267937daec
+status: experimental
+description: Detects netsh.exe turning off the Windows Firewall, which removes host-level network filtering.
+references:
+  - https://attack.mitre.org/techniques/T1562/004/
+author: Muhammad Eissa
+date: 2026-12-07
+tags:
+  - attack.defense-evasion
+  - attack.t1562.004
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith: '\netsh.exe'
+  selection_new:
+    CommandLine|contains|all:
+      - 'advfirewall'
+      - 'state'
+      - 'off'
+  selection_legacy:
+    CommandLine|contains|all:
+      - 'firewall'
+      - 'opmode'
+      - 'disable'
+  condition: selection_img and (selection_new or selection_legacy)
+falsepositives:
+  - Administrators disabling the firewall during troubleshooting
+level: high
+analytic_story:
+  - Defense Impairment

@@ -1,0 +1,32 @@
+title: Administrative Share Mounted Via Net Use
+id: e4cf1b42-6765-4756-89ec-e0fc33ba409c
+status: experimental
+description: Detects net.exe mapping a remote administrative share such as C$ or ADMIN$, commonly used to copy tools during lateral movement.
+references:
+  - https://attack.mitre.org/techniques/T1021/002/
+author: Muhammad Eissa
+date: 2026-12-07
+tags:
+  - attack.lateral-movement
+  - attack.t1021.002
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith:
+      - '\net.exe'
+      - '\net1.exe'
+  selection_action:
+    CommandLine|contains: ' use '
+  selection_share:
+    CommandLine|contains:
+      - '\C$'
+      - '\ADMIN$'
+      - '\IPC$'
+  condition: all of selection_*
+falsepositives:
+  - Administrators mapping administrative shares for maintenance
+level: medium
+analytic_story:
+  - Lateral Movement

@@ -1,0 +1,31 @@
+# Catches common mistakes before a commit is created.
+# One-time setup:  pip install pre-commit && pre-commit install
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-yaml
+      - id: check-json
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: requirements-txt-fixer
+  - repo: local
+    hooks:
+      - id: yamllint
+        name: Lint YAML
+        entry: yamllint detections/ stories/ deployments/ spec/
+        language: system
+        pass_filenames: false
+        files: ^(detections|stories|deployments|spec)/
+      - id: validate
+        name: Validate detections, stories and deployments
+        entry: python bin/validate.py
+        language: system
+        pass_filenames: false
+        files: ^(detections|stories|deployments|spec|tests|bin)/
+      - id: test
+        name: Test detections against sample logs
+        entry: python bin/test.py
+        language: system
+        pass_filenames: false
+        files: ^(detections|tests|bin)/

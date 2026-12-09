@@ -1,0 +1,16 @@
+# Keeps the pipeline's dependencies up to date with weekly pull requests.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    ignore:
+      # Pinned as a set in requirements.txt: newer pySigma releases break the Kusto backend.
+      - dependency-name: pysigma
+      - dependency-name: pysigma-backend-kusto
+      - dependency-name: sigma-cli

@@ -2,7 +2,16 @@ name: Detection CI
 
 on:
   pull_request:
-    paths: ["rules/**", "tests/**", "schemas/**", "scripts/**", "requirements.txt", ".yamllint", ".github/workflows/**"]
+    paths:
+      - "detections/**"
+      - "stories/**"
+      - "deployments/**"
+      - "tests/**"
+      - "spec/**"
+      - "bin/**"
+      - "requirements.txt"
+      - ".yamllint"
+      - ".github/workflows/**"
   workflow_dispatch:
 
 permissions:
@@ -20,30 +29,24 @@ jobs:
       - run: pip install -r requirements.txt
 
       - name: Lint YAML
-        run: yamllint rules/ schemas/
+        run: yamllint detections/ stories/ deployments/ spec/
 
       - name: Validate Sigma syntax
         # ATT&CK tags are checked offline in the next step, against the tactics Sentinel accepts.
-        run: sigma check --fail-on-issues -x attacktag -x d3_fendtag rules/
+        run: sigma check --fail-on-issues -x attacktag -x d3_fendtag detections/
 
-      - name: Validate rule metadata, naming and schedule settings
-        run: python scripts/validate_metadata.py
+      - name: Validate detections, stories and deployments against spec/
+        run: python bin/validate.py --verbose
 
-      - name: Validate fields against the log source schema
-        run: python scripts/validate_fields.py
+      - name: Test detections against sample logs
+        run: python bin/test.py
 
-      - name: Test rules against sample logs
-        run: python scripts/test_rules.py
-
-      - name: Convert to KQL and build Sentinel payloads
+      - name: Generate the package (KQL, Sentinel payloads, coverage report)
         env:
           SIGMA_PIPELINE: ${{ vars.SIGMA_PIPELINE }}
-        run: python scripts/deploy.py --dry-run
-
-      - name: Check schedule load and build the ATT&CK coverage report
-        run: python scripts/report.py
+        run: python bin/generate.py --output package
 
       - uses: actions/upload-artifact@v7
         with:
           name: sentinel-rules
-          path: build/
+          path: package/

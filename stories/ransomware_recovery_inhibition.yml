@@ -1,0 +1,11 @@
+name: Ransomware Recovery Inhibition
+id: 6c848e67-5e39-4e5b-9948-abf0d46d507c
+version: 1
+date: '2026-12-09'
+author: Muhammad Eissa
+description: >-
+  Detects removal of the backups and recovery options a victim would use to restore a host without paying a ransom.
+narrative: >-
+  Ransomware operators delete volume shadow copies, wipe the backup catalog and switch off Windows recovery shortly before encryption starts. These actions are rare in normal administration and usually happen minutes before impact, so the detections in this story run on a short schedule.
+references:
+  - https://attack.mitre.org/techniques/T1490/

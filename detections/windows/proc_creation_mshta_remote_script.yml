@@ -1,0 +1,29 @@
+title: Mshta Executing Remote Or Inline Script
+id: cd695375-3ecf-4cb0-a8ee-fa13bfa13a73
+status: experimental
+description: Detects mshta.exe launched with a URL or inline script, used to run attacker code through a signed Windows binary.
+references:
+  - https://attack.mitre.org/techniques/T1218/005/
+author: Muhammad Eissa
+date: 2026-12-07
+tags:
+  - attack.defense-evasion
+  - attack.t1218.005
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith: '\mshta.exe'
+  selection_cli:
+    CommandLine|contains:
+      - 'http://'
+      - 'https://'
+      - 'javascript:'
+      - 'vbscript:'
+  condition: all of selection_*
+falsepositives:
+  - Legacy internal applications delivered as HTA files from a web server
+level: high
+analytic_story:
+  - Script And Proxy Execution

@@ -1,0 +1,11 @@
+name: Ingress Tool Transfer
+id: a1f4a510-2404-480f-a88b-3aa878b95e22
+version: 1
+date: '2026-12-09'
+author: Muhammad Eissa
+description: >-
+  Detects built-in Windows utilities used to download tools or payloads onto a host.
+narrative: >-
+  Once on a host, attackers bring in further tooling. Using certutil, bitsadmin or a PowerShell download cradle avoids dropping a separate downloader and blends in with administrative activity.
+references:
+  - https://attack.mitre.org/techniques/T1105/

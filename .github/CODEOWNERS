@@ -1,4 +1,8 @@
 # Every change to detection content or the pipeline needs review by the detection owner.
-/rules/     @MuhammadEissa
-/scripts/   @MuhammadEissa
-/.github/   @MuhammadEissa
+/detections/   @MuhammadEissa
+/stories/      @MuhammadEissa
+/deployments/  @MuhammadEissa
+/tests/        @MuhammadEissa
+/spec/         @MuhammadEissa
+/bin/          @MuhammadEissa
+/.github/      @MuhammadEissa

@@ -1,0 +1,28 @@
+title: Rundll32 Executing Script Code
+id: f62f7839-5a76-498c-b000-ae500ee3746e
+status: experimental
+description: Detects rundll32.exe started with javascript or vbscript in its arguments, which runs script code without a script host process.
+references:
+  - https://attack.mitre.org/techniques/T1218/011/
+author: Muhammad Eissa
+date: 2026-12-07
+tags:
+  - attack.defense-evasion
+  - attack.t1218.011
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith: '\rundll32.exe'
+  selection_cli:
+    CommandLine|contains:
+      - 'javascript:'
+      - 'vbscript:'
+      - 'RunHTMLApplication'
+  condition: all of selection_*
+falsepositives:
+  - Unlikely in normal operations
+level: high
+analytic_story:
+  - Script And Proxy Execution

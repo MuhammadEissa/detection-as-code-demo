@@ -3,7 +3,15 @@ name: Detection CD
 on:
   push:
     branches: [main]
-    paths: ["rules/**", "tests/**", "schemas/**", "scripts/**", "requirements.txt", ".github/workflows/cd.yml"]
+    paths:
+      - "detections/**"
+      - "stories/**"
+      - "deployments/**"
+      - "tests/**"
+      - "spec/**"
+      - "bin/**"
+      - "requirements.txt"
+      - ".github/workflows/cd.yml"
   workflow_dispatch:
 
 permissions:
@@ -19,19 +27,16 @@ jobs:
           python-version: "3.13"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python scripts/validate_metadata.py
-      - run: python scripts/validate_fields.py
-      - run: python scripts/test_rules.py
-      - name: Convert to KQL and build Sentinel payloads
+      - run: python bin/validate.py
+      - run: python bin/test.py
+      - name: Generate the package (KQL, Sentinel payloads, coverage report)
         env:
           SIGMA_PIPELINE: ${{ vars.SIGMA_PIPELINE }}
-        run: python scripts/deploy.py --dry-run
-      - name: Check schedule load and build the ATT&CK coverage report
-        run: python scripts/report.py
+        run: python bin/generate.py --output package
       - uses: actions/upload-artifact@v7
         with:
           name: sentinel-rules
-          path: build/
+          path: package/
 
   deploy:
     # Skipped until the repository variable SENTINEL_DEPLOY is set to "true" (see README).
@@ -61,14 +66,14 @@ jobs:
           VOLUME_LOOKBACK_DAYS: ${{ vars.VOLUME_LOOKBACK_DAYS }}
           VOLUME_MAX_PER_DAY: ${{ vars.VOLUME_MAX_PER_DAY }}
           SIGMA_PIPELINE: ${{ vars.SIGMA_PIPELINE }}
-        run: python scripts/simulate_volume.py
+        run: python bin/simulate_volume.py
       - name: Deploy to Microsoft Sentinel
         env:
           AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
           SENTINEL_RG: ${{ secrets.SENTINEL_RG }}
           SENTINEL_WORKSPACE: ${{ secrets.SENTINEL_WORKSPACE }}
           SIGMA_PIPELINE: ${{ vars.SIGMA_PIPELINE }}
-        run: python scripts/deploy.py
+        run: python bin/deploy.py
 
   notify:
     # Posts to Slack when the build or deploy fails. Does nothing until the secret SLACK_WEBHOOK_URL is set.
