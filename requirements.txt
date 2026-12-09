@@ -1,4 +1,4 @@
-azure-identity>=1.17
+azure-identity>=1.27.1
 # pySigma, pysigma-backend-kusto and sigma-cli are pinned as a set: newer pySigma releases break the Kusto backend import.
 pySigma==1.5.1
 pysigma-backend-kusto==1.0.1
